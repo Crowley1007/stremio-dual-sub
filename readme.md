@@ -2,6 +2,9 @@
 
 Add-on para o Stremio que gera legendas duplas automaticamente para estudo de idiomas, exibindo o texto original (**italiano**) na linha superior e a tradução (**português**) destacada na linha inferior.
 
+![Demonstração das legendas duplas no Stremio](./demo-stremio.png)
+
+
 ## Como funciona
 
 1. **Busca e Ranqueamento:** Ao iniciar um filme ou série no app, o add-on consulta a API do OpenSubtitles e utiliza o **Índice de Jaccard** para comparar o nome do arquivo de vídeo com as legendas disponíveis, escolhendo a mais similar. 
