@@ -17,10 +17,20 @@ const builder = new addonBuilder({
 builder.defineSubtitlesHandler(async function ({type, id, extra}) {
  
     try {
-        const legendaItaliano = await searchsubtitle(id, extra?.filename);
         const safeId = id.replace(/:/g, '_');
+        const legendaExiste = `legendas/${safeId}.srt`;
+        if (fs.existsSync(legendaExiste)) {
+            return {
+                subtitles: [{
+                    id: id,
+                    url: `http://127.0.0.1:7000/legendas/${safeId}.srt`,
+                    lang: 'ita'
+                }]
+            };
+        }
+        const legendaItaliano = await searchsubtitle(id, extra?.filename);
         if (!legendaItaliano) {
-            return {subtitles: []};
+            return {subtitles: []}
         }
         const gerarsrt = await combinar(legendaItaliano);
         console.log('---legenda baixada---');

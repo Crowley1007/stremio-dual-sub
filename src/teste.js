@@ -2,8 +2,8 @@ const { combinar } = require('./combiner')
 const { subtitle, searchsubtitle } = require('./subtitles')
 
 async function testelegenda() {
-    const imdbid = 'tt0209144'
-    const filename = 'Memento.2000.1080p.BluRay.x264.mp4';
+    const imdbid = 'tt0096697'
+    const filename = '';
 
     console.log('looking for subtitle like', filename);
     const legendaSrt = await searchsubtitle(imdbid, filename);;

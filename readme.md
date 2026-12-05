@@ -8,6 +8,7 @@ Add-on para o Stremio que gera legendas duplas automaticamente para estudo de id
 2. **Tratamento de Encoding:** Descompacta o arquivo `.gz` e detecta automaticamente arquivos antigos em `Windows-1252` (convertendo para `UTF-8` via biblioteca `iconv-lite`) para evitar quebra de acentos.
 3. **Tradução em Lote:** Divide os diálogos em lotes de 50 falas e envia para uma instância local do **LibreTranslate**, reduzindo o tempo de processamento.
 4. **Formatação:** Combina os dois idiomas em um único arquivo `.srt` com diferenciação visual por cor.
+5. **Cache Local:** Verifica cache local se ja há legenda traduzida e combinada antes de consultar as API's, garantindo carregamento instantâneo da legenda.
 
 ![Fluxograma do Stremio Dual Sub](./fluxograma_dualsub.drawio.png)
 
@@ -51,6 +52,5 @@ Add-on para o Stremio que gera legendas duplas automaticamente para estudo de id
 ## Melhorias futuras
 
 * Permitir configurar os idiomas de origem e destino diretamente na instalação do add-on.
-* Adicionar cache persistente para evitar retraduzir legendas já processadas.
 * Realizar o deploy em nuvem para acesso público sem depender de servidor local.
   * Após deploy em nuvem, adicionar limpeza automática de cache antigo na pasta `legendas/`.
